@@ -1,0 +1,50 @@
+name: PerfMonitor
+version: '0.0.1'
+main: com.example.perfmonitor.PerfMonitor
+api-version: '26.3'
+description: Performance monitor with safe entity cleanup
+author: example
+softdepend: [spark]
+commands:
+  perfmonitor:
+    description: Performance report, cleanup, and GUI
+    usage: /perfmonitor [report|clean [force]|gui|help]
+permissions:
+  perfmonitor.use:
+    description: Base PerfMonitor access (report, GUI, HUD)
+    default: op
+    children:
+      perfmonitor.report: true
+      perfmonitor.gui: true
+      perfmonitor.hud: true
+  perfmonitor.report:
+    description: Use /perfmonitor and /perfmonitor report
+    default: op
+  perfmonitor.clean:
+    description: Remove dropped items and XP orbs older than the configured age
+    default: op
+  perfmonitor.clean.force:
+    description: Force-remove ALL dropped items and XP orbs
+    default: op
+  perfmonitor.gui:
+    description: Open the /perfmonitor gui GUI
+    default: op
+  perfmonitor.gui.inspect:
+    description: Open the Lag Inspector GUI
+    default: op
+  perfmonitor.hud:
+    description: Toggle the per-player live HUD
+    default: op
+  perfmonitor.admin:
+    description: Full PerfMonitor access (all permissions)
+    default: op
+    children:
+      perfmonitor.use: true
+      perfmonitor.clean: true
+      perfmonitor.clean.force: true
+      perfmonitor.gui.inspect: true
+  perfmonitor.*:
+    description: Wildcard for all PerfMonitor permissions
+    default: op
+    children:
+      perfmonitor.admin: true

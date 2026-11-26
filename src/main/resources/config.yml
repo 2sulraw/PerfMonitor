@@ -1,0 +1,10 @@
+monitor:
+  enabled: true
+  warn-tps: 15.0
+  warn-interval-seconds: 30
+  log-worst-gap: true
+auto-clean:
+  enabled: false
+  interval-seconds: 300
+  item-max-age-seconds: 300
+  remove-xp-orbs: true
